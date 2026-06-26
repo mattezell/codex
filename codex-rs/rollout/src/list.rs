@@ -795,8 +795,10 @@ async fn build_thread_item(
     {
         return None;
     }
-    // Apply filters: must have session meta and a discoverable preview.
-    if summary.saw_session_meta && summary.preview.is_some() {
+    // Apply filters: must have session meta. A preview may require scanning
+    // deeper into the transcript, but absence of an early preview should not
+    // make an otherwise resumable session disappear from listing.
+    if summary.saw_session_meta {
         let HeadTailSummary {
             thread_id,
             first_user_message,
